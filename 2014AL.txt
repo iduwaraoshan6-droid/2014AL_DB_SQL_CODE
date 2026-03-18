@@ -1,0 +1,53 @@
+create table EST (
+EST_ID char (4) not null);
+
+CREATE TABLE faculty (
+    facultyid CHAR(4) NOT NULL,
+    facultyname VARCHAR(20) NOT NULL,
+    EST_ID CHAR(4) NOT NULL,
+    PRIMARY KEY (facultyid),
+    FOREIGN KEY (EST_ID) REFERENCES est(EST_ID)
+);
+
+create table lecturer(
+     lecturerid char(4) not null,
+    EST_ID char(4) not null,
+     foreign key (EST_ID) REFERENCES EST (EST_ID));
+
+create table courseunit (
+   Courseid char(4) not null  ,
+    numberofhours varchar(20) not null,
+   primary key (courseid));
+
+
+create table DegreeProgram(
+degreeID char(4) not null,
+programfee varchar(20) not null,
+facultyid char(4) not  null ,
+primary key (degreeID),
+foreign key (facultyid)references faculty(facultyid));
+
+create table student (
+studentid  char (4) not null,
+degreeID  char (4) not null,
+foreign key (degreeID) references  DegreeProgram (degreeprogram));
+
+alter Table student ADD primary key(studentid);
+alter Table lecturer ADD primary key( lecturerid);
+
+
+create table Lecturer_Course(
+    -> lecturerid char(4) not null,
+    -> courseid char(4) not null,
+    -> AssignedHours varchar (2) not null,
+    -> foreign key (lecturerid) references lecturer (lecturerid));
+
+
+Alter table Lecturer_Course add foreign key (courseid) references course(courseid);
+
+
+create table Degree_Course(
+    -> courseid char(4) not null,
+    -> degreeID char(4) not null,
+    -> foreign key(courseid) references course (courseid),
+    -> foreign key (degreeID ) references degreeid (degreeID ));
